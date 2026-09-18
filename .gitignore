@@ -1,0 +1,5 @@
+# credentials must never be committed
+*.pem
+*.key
+.env
+.azure/
