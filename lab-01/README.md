@@ -7,7 +7,7 @@
 | **Course** | CST8912 – Cloud Solution Architecture |
 | **Section** | 013 |
 | **Professor** | Ragini Madaan |
-| **Lab instructor** | Dhaval |
+| **Lab instructor** | Dhaval Vasveliya |
 | **Date** | 2026-09-18 |
 | **Lab title** | Graded Lab Activity #1 – Provisioning and Managing an Azure Virtual Machine |
 
