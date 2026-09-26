@@ -101,7 +101,7 @@ Each *True* means the source VM opened a TCP connection to port 3389 on the dest
 
 | Item | Handout | Used | Reason |
 |---|---|---|---|
-| Regions | Example: Denmark East and Sweden Central | West US 2 and West US | The instructor allows any region we can deploy in. These two are allowed by my subscription and have x64 sizes I can use. |
+| Regions | Example: Denmark East and Sweden Central | West US 2 and West US | The handout says: "From the allowed values available in your subscription, choose two different regions." Both are allowed by my subscription's policy and have VM sizes I can use. |
 | vm0 size | Standard_B2s | Standard_B2ls_v2 (2 vCPUs, 4 GiB) | B2s is not available to my subscription. B2ls_v2 is the Intel version of the handout's alternative, B2als_v2, with the same 2 vCPUs and 4 GiB. |
 | vm1 and vm2 size | Standard_B2s | Standard_D2s_v3 (2 vCPUs, 8 GiB) | West US has no B-series size for my subscription. D2s_v3 is the cheapest size there that runs Windows Server 2022 Gen2. |
 
