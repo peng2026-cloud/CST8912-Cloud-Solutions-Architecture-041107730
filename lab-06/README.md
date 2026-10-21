@@ -118,13 +118,9 @@ I copied the key1 connection string from the storage account's Access keys page.
 
 *Figure 21. 8912-VM1 → Bastion: connect with the VM username and password.*
 
-![22_bastion_session.png](screenshots/22_bastion_session.png)
-
-*Figure 22. The Bastion session opens the VM desktop in the browser.*
-
 ![23_nslookup_private_ip.png](screenshots/23_nslookup_private_ip.png)
 
-*Figure 23. `nslookup storage18912peng.blob.core.windows.net` returns 10.0.0.4 through storage18912peng.privatelink.blob.core.windows.net.*
+*Figure 22. In the Bastion session (the VM desktop in the browser), `nslookup storage18912peng.blob.core.windows.net` returns 10.0.0.4 through storage18912peng.privatelink.blob.core.windows.net.*
 
 10.0.0.4 is a private address in Subnet-1-8912, so the VM reaches the storage account through the private endpoint, not its public endpoint.
 
@@ -132,26 +128,26 @@ The new portal creates subnets as private subnets (no default outbound access), 
 
 ![24_storage_explorer_installed.png](screenshots/24_storage_explorer_installed.png)
 
-*Figure 24. Microsoft Azure Storage Explorer installed on 8912-VM1.*
+*Figure 23. Microsoft Azure Storage Explorer installed on 8912-VM1.*
 
 ![25_storage_explorer_connected.png](screenshots/25_storage_explorer_connected.png)
 
-*Figure 25. Connected to storage18912peng with the connection string (key hidden).*
+*Figure 24. Connected to storage18912peng with the connection string (key hidden).*
 
 ![26_blob_container_via_private_endpoint.png](screenshots/26_blob_container_via_private_endpoint.png)
 
-*Figure 26. Blob Containers shows the container created earlier, even though public network access is disabled.*
+*Figure 25. Blob Containers shows the container created earlier, even though public network access is disabled.*
 
 ## 8. Clean Up
 
 ![27_resource_group_before_delete.png](screenshots/27_resource_group_before_delete.png)
 
-*Figure 27. Before deletion: the resources created in this lab (Subscription ID covered).*
+*Figure 26. Before deletion: the resources created in this lab (Subscription ID covered).*
 
 ![28_delete_resource_group.png](screenshots/28_delete_resource_group.png)
 
-*Figure 28. Deleting CST8912demo removes 12 resources, including the private DNS zone's virtual network link.*
+*Figure 27. Deleting CST8912demo removes 12 resources, including the private DNS zone's virtual network link.*
 
 ![29_resource_groups_empty.png](screenshots/29_resource_groups_empty.png)
 
-*Figure 29. After deletion: "No resource groups to display". I also deleted NetworkWatcherRG, which Azure created automatically with the virtual network.*
+*Figure 28. After deletion: "No resource groups to display". I also deleted NetworkWatcherRG, which Azure created automatically with the virtual network.*
