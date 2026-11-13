@@ -8,7 +8,7 @@
 | **Section** | 013 |
 | **Professor** | Ragini Madaan |
 | **Lab instructor** | Dhaval Vasveliya |
-| **Date** | 2026-11-12 |
+| **Date** | 2026-11-12 to 2026-11-13 |
 | **Lab title** | Graded Lab Activity 7 – Azure Monitor, including Log Analytics |
 
 **Changes from the handout:**
@@ -98,60 +98,74 @@ The first deployment failed because my password did not meet the Windows complex
 
 *Figure 18. Virtual machines → az104-vm0 → Delete, confirmed by typing delete.*
 
-**Alert email: pending.** The alert was sent to my college email, but Algonquin's Microsoft 365 (Outlook) has been down since the afternoon of 2026-11-12, according to the ITS service alert. I will add the screenshot of the alert email here as soon as Outlook is restored. Figures 19 to 21 show that the alert fired.
+The first alert email, sent to my college address on 2026-11-12, never arrived, because Algonquin's Microsoft 365 (Outlook) was down that afternoon. On 2026-11-13 I changed the action group's email to a personal address, redeployed the VM from the same template, and deleted it again. The email below is from that second run.
+
+![18b_alert_email.png](screenshots/18b_alert_email.png)
+
+*Figure 19. Alert email from azure-noreply@microsoft.com: "Important notice: Azure Monitor alert VM was deleted was activated" for az104-vm0 (Resource ID, caller and properties covered).*
 
 ![19_activity_log_alert_activated.png](screenshots/19_activity_log_alert_activated.png)
 
-*Figure 19. Activity log: "Activity Log Alert activated" after the VM was deleted (email addresses covered).*
+*Figure 20. Activity log: "Activity Log Alert activated" after the VM was deleted (email addresses covered).*
 
 ![20_alerts_verbose_fired.png](screenshots/20_alerts_verbose_fired.png)
 
-*Figure 20. Monitor → Alerts: three verbose alerts named VM was deleted, one for each delete event (Started, Accepted, Succeeded).*
+*Figure 21. Monitor → Alerts: three verbose alerts named VM was deleted, one for each delete event (Started, Accepted, Succeeded).*
 
 ![21_alert_details.png](screenshots/21_alert_details.png)
 
-*Figure 21. Alert details: fired because of Microsoft.Compute/virtualMachines/delete on az104-vm0 (email address covered).*
+*Figure 22. Alert details: fired because of Microsoft.Compute/virtualMachines/delete on az104-vm0 (email address covered).*
 
 ## Task 5: Configure an alert processing rule
 
 ![22_apr_scope.png](screenshots/22_apr_scope.png)
 
-*Figure 22. Alert processing rules → Create → Scope: resource group CST8912.*
+*Figure 23. Alert processing rules → Create → Scope: resource group CST8912.*
 
 ![23_apr_rule_settings.png](screenshots/23_apr_rule_settings.png)
 
-*Figure 23. Rule settings: Suppress notifications.*
+*Figure 24. Rule settings: Suppress notifications.*
 
 ![24_apr_scheduling.png](screenshots/24_apr_scheduling.png)
 
-*Figure 24. Scheduling: at a specific time, from today 10:00 PM to tomorrow 7:00 AM, Eastern Time.*
+*Figure 25. Scheduling: at a specific time, from today 10:00 PM to tomorrow 7:00 AM, Eastern Time.*
 
 ![25_apr_details.png](screenshots/25_apr_details.png)
 
-*Figure 25. Details: resource group CST8912, rule name Planned Maintenance, description "Suppress notifications during planned maintenance."*
+*Figure 26. Details: resource group CST8912, rule name Planned Maintenance, description "Suppress notifications during planned maintenance."*
 
 ![26_apr_review.png](screenshots/26_apr_review.png)
 
-*Figure 26. Review + create for the alert processing rule.*
+*Figure 27. Review + create for the alert processing rule.*
 
 ## Task 6: Use Azure Monitor log queries
 
 ![27_logs_scope_cst8912.png](screenshots/27_logs_scope_cst8912.png)
 
-*Figure 27. Monitor → Logs (agent mode off, KQL mode): the query scope is resource group CST8912.*
+*Figure 28. Monitor → Logs (agent mode off, KQL mode): the query scope is resource group CST8912.*
 
 ![28_logs_count_heartbeats.png](screenshots/28_logs_count_heartbeats.png)
 
-*Figure 28. Queries → Count heartbeats: the query uses the Heartbeat table and counts az104-vm0's heartbeats from when it was running.*
+*Figure 29. Queries → Count heartbeats: the query uses the Heartbeat table and counts az104-vm0's heartbeats from when it was running.*
 
 ![29_insightsmetrics_results.png](screenshots/29_insightsmetrics_results.png)
 
-*Figure 29. The InsightsMetrics query from the handout: average CPU utilization of az104-vm0 in 5-minute bins.*
+*Figure 30. The InsightsMetrics query from the handout: average CPU utilization of az104-vm0 in 5-minute bins.*
 
 ![30_insightsmetrics_chart.png](screenshots/30_insightsmetrics_chart.png)
 
-*Figure 30. The resulting time chart. CPU stays below 1% because the VM was idle.*
+*Figure 31. The resulting time chart. CPU stays below 1% because the VM was idle.*
 
 ## Clean up
 
-**Pending.** The VM is already deleted. I am keeping resource group CST8912, which holds the action group and alert rule, until the alert email screenshot is added. Then I will delete CST8912 and NetworkWatcherRG and add the screenshots here.
+![31_resource_group_before_delete.png](screenshots/31_resource_group_before_delete.png)
+
+*Figure 32. Before deletion: the 12 resources in CST8912, including the two OS disks left by the two VM deployments (Subscription ID covered).*
+
+![32_delete_resource_group.png](screenshots/32_delete_resource_group.png)
+
+*Figure 33. Deleting CST8912 removes all 12 resources, including the action group, the alert rule and the alert processing rule.*
+
+![33_resource_groups_empty.png](screenshots/33_resource_groups_empty.png)
+
+*Figure 34. After deletion: "No resource groups to display". I also deleted NetworkWatcherRG, which Azure created automatically with the virtual network.*
