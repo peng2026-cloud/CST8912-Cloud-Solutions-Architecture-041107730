@@ -13,7 +13,16 @@
 
 **Changes from the handout:**
 
-- **Subscription and region.** The Azure for Students subscription can no longer create a SQL server in Canada Central, and the same block applies to all five regions its policy allows (Figures 1 and 2). I therefore used my own pay-as-you-go subscription, Azure subscription 1. Canada Central is blocked there too, so the server is in Canada East, the other Canadian region.
+- **Subscription and region.** The Azure for Students subscription has an "Allowed resource deployment regions" policy that permits only five regions, and Azure SQL refuses to create a server in all five of them (Figures 1 and 2). Canada East is open for Azure SQL, but the student policy does not include it, so no region works on that subscription. I therefore used my own pay-as-you-go subscription, Azure subscription 1, which has no region policy. Canada Central is blocked there too, so the server is in Canada East, the other Canadian region. The table below is the Azure CLI check of 2026-11-24 (Figure 2).
+
+  | Region | Allowed by the Azure for Students policy | Azure SQL server on Azure for Students | Azure SQL server on Azure subscription 1 |
+  |---|---|---|---|
+  | Canada Central | Yes | Restricted | Restricted |
+  | East US | Yes | Restricted | Restricted |
+  | West US | Yes | Restricted | Restricted |
+  | West US 2 | Yes | Restricted | Restricted |
+  | South Central US | Yes | Restricted (subscription) | Available |
+  | **Canada East** | **No** | Available, but blocked by the policy | **Available (used)** |
 - **Names.** The handout names the resource group three ways; I used CST8912-demo. The server name db8912demo is already taken, so the server is db8912demo-pw. The admin login is db8912peng, and the password is the one in the handout.
 - **Task 1: free offer.** I applied the Azure SQL Database free offer so that the lab costs nothing. With the offer applied, the portal hides "Want to use SQL elastic pool?" and "Workload environment" and sets Compute + storage to General Purpose serverless, 2 vCores. Backup storage redundancy is locally redundant, as the handout asks.
 - **Method 1 only.** I used Method 1 (the portal); Method 2 is an alternative way to deploy the same database.
@@ -29,7 +38,7 @@
 
 ![02_region_check_cli.png](screenshots/02_region_check_cli.png)
 
-*Figure 2. Azure CLI check of SQL server provisioning: every region allowed for Azure for Students is restricted; Canada East is available in Azure subscription 1, which has no region policy.*
+*Figure 2. Azure CLI check of SQL server provisioning: for Azure for Students, SQL is restricted in all five regions its policy allows, and Canada East, where SQL is available, is outside that policy; Azure subscription 1 has no region policy, and Canada East is available there.*
 
 ![03_create_server.png](screenshots/03_create_server.png)
 
