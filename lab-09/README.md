@@ -27,7 +27,7 @@
 - **Task 1: free offer.** I applied the Azure SQL Database free offer so that the lab costs nothing. With the offer applied, the portal hides "Want to use SQL elastic pool?" and "Workload environment" and sets Compute + storage to General Purpose serverless, 2 vCores. Backup storage redundancy is locally redundant, as the handout asks.
 - **Method 1 only.** I used Method 1 (the portal); Method 2 is an alternative way to deploy the same database.
 - **Task 2: Defender is enabled at the subscription level.** In the current portal, the server's Microsoft Defender for Cloud page opens the Defender for Cloud overview until a plan is on. I turned on the Databases plan with only Azure SQL Databases selected (Figures 11 and 12), and the server page then showed "Enabled at the subscription-level", as in the handout's step 2.
-- **Task 4: storage account kind.** The audit storage account's Create new pane defaults to general purpose v1, which Azure no longer allows for new accounts (AccountKindNotSupported, Figure 20). I changed only Account kind to StorageV2 and kept the other defaults. The account is named audit8912pw.
+- **Task 4: storage account kind.** The audit storage account's Create new pane defaults to general purpose v1, which Azure no longer allows for new accounts (AccountKindNotSupported, Figure 21). I changed only Account kind to StorageV2 and kept the other defaults. The account is named audit8912pw.
 - **Task 5: Defender plan turned off.** Besides deleting the resource group, I set the subscription's Azure SQL Databases plan back to Off so that it cannot bill after the trial.
 
 ## Task 1: Deploy an Azure SQL Database
@@ -78,84 +78,96 @@
 
 *Figure 11. Defender plans → Databases → Select types: Azure SQL Databases On (30-day free trial); the other database types stay Off.*
 
-![12_server_defender_on.png](screenshots/12_server_defender_on.png)
+![12_defender_plans_saved.png](screenshots/12_defender_plans_saved.png)
 
-*Figure 12. After Save, db8912demo-pw → Microsoft Defender for Cloud: Microsoft Defender for SQL On, "Enabled at the subscription-level"; Recommendations (0).*
+*Figure 12. Databases plan On (1/4 selected), saved.*
 
-![13_server_settings.png](screenshots/13_server_settings.png)
+![13_server_defender_on.png](screenshots/13_server_defender_on.png)
 
-*Figure 13. Server settings (the handout's "configure"): pricing and the 30-day trial, Vulnerability Assessment settings and Advanced Threat Protection settings.*
+*Figure 13. db8912demo-pw → Microsoft Defender for Cloud: Microsoft Defender for SQL On, "Enabled at the subscription-level"; Recommendations (0).*
 
-![14_security_alerts.png](screenshots/14_security_alerts.png)
+![14_server_settings.png](screenshots/14_server_settings.png)
 
-*Figure 14. Security Alerts (0).*
+*Figure 14. Server settings (the handout's "configure"): pricing and the 30-day trial, Vulnerability Assessment settings and Advanced Threat Protection settings.*
+
+![15_security_alerts.png](screenshots/15_security_alerts.png)
+
+*Figure 15. Security Alerts (0).*
 
 ## Task 3: Configure Data Classification
 
-![15_classification_overview_before.png](screenshots/15_classification_overview_before.png)
+![16_classification_overview_before.png](screenshots/16_classification_overview_before.png)
 
-*Figure 15. db8912 → Data Discovery & Classification: "Found 15 columns with classification recommendations"; nothing classified yet.*
+*Figure 16. db8912 → Data Discovery & Classification: "Found 15 columns with classification recommendations"; nothing classified yet.*
 
-![16_classification_recommendations.png](screenshots/16_classification_recommendations.png)
+![17_classification_recommendations.png](screenshots/17_classification_recommendations.png)
 
-*Figure 16. Classification tab: the 15 recommended columns with their information types and sensitivity labels.*
+*Figure 17. Classification tab: the 15 recommended columns with their information types and sensitivity labels.*
 
-![17_classification_select_all.png](screenshots/17_classification_select_all.png)
+![18_classification_select_all.png](screenshots/18_classification_select_all.png)
 
-*Figure 17. Select all, then Accept selected recommendations.*
+*Figure 18. Select all, then Accept selected recommendations.*
 
-![18_classification_overview_after.png](screenshots/18_classification_overview_after.png)
+![19_classification_overview_after.png](screenshots/19_classification_overview_after.png)
 
-*Figure 18. After Save, the Overview tab shows 15 classified columns, 5 tables with sensitive data and 5 information types.*
+*Figure 19. After Save, the Overview tab shows 15 classified columns, 5 tables with sensitive data and 5 information types.*
 
 ## Task 4: Configure Auditing
 
-![19_audit_storage_create.png](screenshots/19_audit_storage_create.png)
+![20_audit_storage_create.png](screenshots/20_audit_storage_create.png)
 
-*Figure 19. Server → Auditing → Storage → Create new: audit8912pw with the default settings.*
+*Figure 20. Server → Auditing → Storage → Create new: audit8912pw with the default settings.*
 
-![20_audit_storage_v1_failed.png](screenshots/20_audit_storage_v1_failed.png)
+![21_audit_storage_v1_failed.png](screenshots/21_audit_storage_v1_failed.png)
 
-*Figure 20. The default account kind (general purpose v1) failed, so Account kind was changed to StorageV2.*
+*Figure 21. The default account kind (general purpose v1) failed, so Account kind was changed to StorageV2.*
 
-![21_server_auditing_saved.png](screenshots/21_server_auditing_saved.png)
+![22_server_auditing.png](screenshots/22_server_auditing.png)
 
-*Figure 21. Server-level auditing saved: Enable Azure SQL Auditing on, Storage, Azure subscription 1, audit8912pw, Retention (Days) 5.*
+*Figure 22. Server-level auditing: Enable Azure SQL Auditing on, Storage, Azure subscription 1, audit8912pw, Retention (Days) 5.*
 
-![22_database_auditing.png](screenshots/22_database_auditing.png)
+![23_server_auditing_saved.png](screenshots/23_server_auditing_saved.png)
 
-*Figure 22. db8912 → Auditing (database level): "Server-level Auditing: Enabled".*
+*Figure 23. Auditing settings saved.*
 
-![23_query_login_failed.png](screenshots/23_query_login_failed.png)
+![24_database_auditing.png](screenshots/24_database_auditing.png)
 
-*Figure 23. Query editor: a sign-in with a wrong password fails.*
+*Figure 24. db8912 → Auditing (database level): "Server-level Auditing: Enabled".*
 
-![24_query_result.png](screenshots/24_query_result.png)
+![25_query_login_failed.png](screenshots/25_query_login_failed.png)
 
-*Figure 24. After a sign-in with the correct password, a query on SalesLT.Customer: Succeeded, 10 rows.*
+*Figure 25. Query editor: a sign-in with a wrong password fails.*
 
-![25_audit_records_server.png](screenshots/25_audit_records_server.png)
+![26_query_login_succeeded.png](screenshots/26_query_login_succeeded.png)
 
-*Figure 25. View audit logs → Server audit: DATABASE AUTHENTICATION FAILED, then DATABASE AUTHENTICATION SUCCEEDED and BATCH COMPLETED for db8912peng.*
+*Figure 26. Sign-in with the correct password succeeds.*
 
-![26_audit_records_database.png](screenshots/26_audit_records_database.png)
+![27_query_result.png](screenshots/27_query_result.png)
 
-*Figure 26. Database audit: no records, because only server-level auditing is enabled.*
+*Figure 27. Query on SalesLT.Customer: Succeeded, 10 rows.*
+
+![28_audit_records_server.png](screenshots/28_audit_records_server.png)
+
+*Figure 28. View audit logs → Server audit: DATABASE AUTHENTICATION FAILED, then DATABASE AUTHENTICATION SUCCEEDED and BATCH COMPLETED for db8912peng.*
+
+![29_audit_records_database.png](screenshots/29_audit_records_database.png)
+
+*Figure 29. Database audit: no records, because only server-level auditing is enabled.*
 
 ## Task 5: Clean up resources created during this lab
 
-![27_rg_before_delete.png](screenshots/27_rg_before_delete.png)
+![30_rg_before_delete.png](screenshots/30_rg_before_delete.png)
 
-*Figure 27. CST8912-demo before clean-up: audit8912pw, db8912 and db8912demo-pw, all in Canada East (Subscription ID covered).*
+*Figure 30. CST8912-demo before clean-up: audit8912pw, db8912 and db8912demo-pw, all in Canada East (Subscription ID covered).*
 
-![28_rg_delete_confirm.png](screenshots/28_rg_delete_confirm.png)
+![31_rg_delete_confirm.png](screenshots/31_rg_delete_confirm.png)
 
-*Figure 28. Delete resource group: four resources (including the master database), confirmed by typing CST8912-demo (Subscription ID covered).*
+*Figure 31. Delete resource group: four resources (including the master database), confirmed by typing CST8912-demo (Subscription ID covered).*
 
-![29_defender_sql_off.png](screenshots/29_defender_sql_off.png)
+![32_defender_sql_off.png](screenshots/32_defender_sql_off.png)
 
-*Figure 29. Defender plans: Databases set back to Off (0/4 selected) and saved.*
+*Figure 32. Defender plans: Databases set back to Off (0/4 selected) and saved.*
 
-![30_cleanup_notifications.png](screenshots/30_cleanup_notifications.png)
+![33_cleanup_notifications.png](screenshots/33_cleanup_notifications.png)
 
-*Figure 30. Notifications: Deleted resource group CST8912-demo, and the Defender plan change saved.*
+*Figure 33. Notifications: Deleted resource group CST8912-demo, and the Defender plan change saved.*
