@@ -20,6 +20,7 @@
 - **Task 2: folder name and expression.** The handout asks for a folder named yyyy-mm-dd (2026-12-04), but its List blobs expression, `concat('/', utcNow('yyyy/MM/dd'))`, looks for the path /2026/12/04, which does not exist and has no container name. I followed both steps as written, so List blobs fails with 404 NotFound and the "has failed" branch sends the alert, which is the missing-file case the task demonstrates.
 - **Task 2: blob connection.** The List blobs (V2) connection uses Access Key authentication on cst8912lab10files. The storage account's Create page now requires a Primary service; I chose Azure Blob Storage and kept the other defaults.
 - **Task 3: workspace.** I created the Log Analytics workspace lab10-law for the diagnostic setting; the Event Hub destination is optional and not used.
+- **Task 3: query.** The handout's query, `where ResourceType == "WORKFLOWS"`, returns no rows because the Logic Apps logs use the ResourceType values WORKFLOWS/RUNS, WORKFLOWS/RUNS/TRIGGERS and WORKFLOWS/RUNS/ACTIONS. I show the query as written and the same query with `startswith` (Figures 35 and 36). To capture these, I re-created the Logic App and the workspace on 2026-12-05 and deleted them again.
 
 ## Task 1: Query SQL Database & Send Alert Emails
 
@@ -165,21 +166,23 @@ Runs history with status, duration and the inputs and outputs of each step is sh
 
 *Figure 34. lab10-daily-file-check → Diagnostic settings: lab10-diag sends allLogs to the Log Analytics workspace lab10-law and to the storage account cst8912lab10files.*
 
-![35_log_analytics_query.png](screenshots/35_log_analytics_query.png)
+On 2026-12-04 the handout's query returned no rows. To find out why, on 2026-12-05 I re-created the resource group CST8912-lab10 with the Logic App lab10-daily-file-check (the same daily Recurrence trigger, with one Compose action in place of the blob and email steps) and the workspace lab10-law, both in Canada Central. I saved the diagnostic setting (allLogs to lab10-law) right after the Logic App was created, waited 15 minutes, ran the workflow twice (20:07 and 20:08 UTC), and queried the workspace 12 minutes later.
 
-*Figure 35. lab10-law → Logs, KQL mode: the handout's AzureDiagnostics query.*
+![35_handout_query_no_rows.png](screenshots/35_handout_query_no_rows.png)
 
-The query returned no rows. The diagnostic setting was saved at 18:55 UTC and three runs followed (18:56, 19:00 and 19:11 UTC, all Succeeded), but 90 minutes later neither the workspace nor the storage account had any records. Microsoft documents this delay: “After you create a diagnostic setting, data should start flowing to your selected destinations within 90 minutes” ([Microsoft, 2026, “Expected latency after creating a diagnostic setting” section, para. 1](https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/diagnostic-settings#:~:text=data%20should%20start%20flowing%20to%20your%20selected%20destinations%20within%2090%20minutes)). The AzureDiagnostics table itself “is created only when the destinations receive the first log records” ([Microsoft, 2026, “Expected latency after creating a diagnostic setting” section, para. 1](https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/diagnostic-settings#:~:text=The%20table%20is%20created%20only%20when%20the%20destinations%20receive%20the%20first%20log%20records)).
+*Figure 35. lab10-law → Logs, KQL mode: the handout's query, exactly as written, still returns no rows on 2026-12-05.*
 
-I then ran the workflow once more at 20:30 UTC. Its logs reached the storage account at 20:35 UTC, in the new container insights-logs-workflowruntime (Figure 37), which shows that the diagnostic setting works. They had not reached the workspace by 20:48 UTC, when I started the cleanup, so Figure 35 has no rows.
+![36_startswith_query_rows.png](screenshots/36_startswith_query_rows.png)
 
-![36_diagnostic_latency_doc.png](screenshots/36_diagnostic_latency_doc.png)
+*Figure 36. The same query with `==` changed to `startswith` (and five columns projected so the rows fit the screen) returns 16 rows.*
 
-*Figure 36. Microsoft Learn, Diagnostic settings in Azure Monitor: the expected latency of up to 90 minutes.*
+The logs are in the workspace, but Logic Apps writes ResourceType as WORKFLOWS/RUNS, WORKFLOWS/RUNS/TRIGGERS or WORKFLOWS/RUNS/ACTIONS, never WORKFLOWS alone, so the handout's `== "WORKFLOWS"` filter matches no row (Figure 36). Each run writes a trigger start and end, an action start and end, and a run start and end, each with its status (Running, Succeeded or Failed) and the run ID.
+
+The rows also include the 2026-12-04 20:30 UTC run of the original workflow (run ID ending in CU11), whose List blobs action Failed. When a workspace is deleted, “Azure reserves its name” and for 14 days “You can recover the workspace, its retained data, and its connections to agents” ([Microsoft, 2026, “Recover a workspace in a soft-delete state” section, para. 1](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/delete-workspace#:~:text=You%20can%20recover%20the%20workspace%2C%20its%20retained%20data)). Creating lab10-law again in the same resource group brought back the workspace of 2026-12-04 with its data: its creation date is still 2026-12-04 18:54 UTC.
 
 ![37_storage_log_container.png](screenshots/37_storage_log_container.png)
 
-*Figure 37. cst8912lab10files → Containers: insights-logs-workflowruntime, created by the diagnostic setting for the 20:30 UTC run.*
+*Figure 37. cst8912lab10files → Containers (2026-12-04): insights-logs-workflowruntime, created by the diagnostic setting for the 20:30 UTC run, so the logs also reach the storage account.*
 
 ## Task 4: Cleanup & Lab Report
 
@@ -191,6 +194,8 @@ I then ran the workflow once more at 20:30 UTC. Its logs reached the storage acc
 
 *Figure 39. Notification "Deleted resource group CST8912-lab10"; the group shows 0 resources (Subscription ID covered).*
 
+The resource group re-created on 2026-12-05 for Task 3 was deleted again at 20:32 UTC the same day (`az group exists` returns false).
+
 ## References
 
-Microsoft. (2026, March 31). *Diagnostic settings in Azure Monitor*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/diagnostic-settings
+Microsoft. (2026, November 9). *Delete and recover a Log Analytics workspace*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/azure-monitor/logs/delete-workspace
